@@ -1,0 +1,33 @@
+appId: com.pasteldaily.app
+productName: Pastel Daily
+directories:
+  output: dist
+# 화면과 main 코드는 빌드할 때 모두 묶이므로 node_modules는 넣지 않는다.
+files:
+  - out/**
+  - resources/icon.png
+  - package.json
+extraFiles:
+  - from: build/THIRD_PARTY_LICENSES.txt
+    to: THIRD_PARTY_LICENSES.txt
+electronLanguages: [ko, en-US]
+# 설치된 앱을 일반 Node.js처럼 실행하거나 코드를 바꿔치기하는 통로를 막는다.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target: nsis
+  icon: resources/icon.png
+nsis:
+  artifactName: Pastel-Daily-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  # 앱을 지워도 할 일과 메모는 남긴다.
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+  language: '1042'
+publish: null

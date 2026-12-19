@@ -1,0 +1,9 @@
+node_modules/
+out/
+dist/
+*.log
+*.db
+*.db-shm
+*.db-wal
+.env*
+build/THIRD_PARTY_LICENSES.txt

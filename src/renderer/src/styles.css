@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* primary는 장식과 아이콘에, button은 흰 글씨가 올라가는 곳에 쓴다(명암비 4.5 이상). */
+@theme {
+  --font-sans: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  --color-page: #f9eff1;
+  --color-primary: #bf718b;
+  --color-button: #a46178;
+  --color-primary-deep: #954862;
+  --color-soft: #f5dce4;
+  --color-line: #e3a9ba;
+  --color-off: #d9cdd1;
+  --color-ink: #393336;
+  --color-muted: #6b6065;
+  --color-work: #e4e6f5;
+  --color-work-ink: #555e96;
+}
+
+/* page 색은 src/main/window.ts의 창 배경색과 맞춘다. */
+[data-theme='pink'] {
+  --color-page: #f9eff1;
+  --color-primary: #bf718b;
+  --color-button: #a46178;
+  --color-ink: #393336;
+}
+
+[data-theme='lavender'] {
+  --color-page: #f3f0fa;
+  --color-primary: #8f7cc0;
+  --color-button: #7c6ca7;
+  --color-primary-deep: #655498;
+  --color-soft: #e4ddf4;
+  --color-line: #c0b2e0;
+  --color-off: #d2cdda;
+  --color-ink: #35323c;
+  --color-muted: #655f71;
+  --color-work: #d9ece4;
+  --color-work-ink: #3f7060;
+}
+
+[data-theme='mint'] {
+  --color-page: #eef7f3;
+  --color-primary: #55957d;
+  --color-button: #487f6a;
+  --color-primary-deep: #37705a;
+  --color-soft: #d6ece2;
+  --color-line: #a2d0bd;
+  --color-off: #cbd5d0;
+  --color-ink: #303735;
+  --color-muted: #5b6861;
+}
+
+[data-theme='sky'] {
+  --color-page: #eef4fa;
+  --color-primary: #5f8db9;
+  --color-button: #51789d;
+  --color-primary-deep: #43698f;
+  --color-soft: #d8e6f4;
+  --color-line: #a9c6e2;
+  --color-off: #ccd4db;
+  --color-ink: #31363c;
+  --color-muted: #5d6670;
+  --color-work: #f3e6d2;
+  --color-work-ink: #7d5b29;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-ink);
+  user-select: none;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* 프레임이 없는 창이라 헤더를 잡고 옮길 수 있게 한다. */
+.drag {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--color-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
